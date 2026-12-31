@@ -37,6 +37,58 @@
   .wrap { max-width: 560px; margin: 0 auto; padding: 8px 8px 160px; }
   @media (min-width: 640px) { .wrap { padding-left: 12px; padding-right: 12px; } }
 
+  /* ---- start screen ---- */
+  .start-wrap { max-width: 560px; margin: 0 auto; padding: 16px 8px calc(var(--safe-bottom) + 24px); }
+  @media (min-width: 640px) { .start-wrap { padding-left: 12px; padding-right: 12px; } }
+  .start-machine {
+    border-radius: 26px; padding: 12px;
+    background: linear-gradient(180deg, #e8262e, #d61f26 55%, #a8121a);
+    box-shadow: 0 18px 40px rgba(0,0,0,.5); outline: 1px solid rgba(0,0,0,.3);
+  }
+  .start-sign { margin-bottom: 10px; border-radius: 14px; background: #fff; padding: 14px 12px 10px; text-align: center; box-shadow: inset 0 2px 4px rgba(0,0,0,.12); }
+  .start-sign h1 { margin: 0; font-size: 34px; font-weight: 900; line-height: 1.15; letter-spacing: .02em; color: var(--red); }
+  @media (min-width: 640px) { .start-sign h1 { font-size: 40px; } }
+  .start-sign .catch { margin: 4px 0 0; font-size: 13px; font-weight: 900; color: #475569; }
+  .start-sign .catch b { color: var(--red); }
+  .start-shelf { border-radius: 16px; background: linear-gradient(180deg, #eaf7fa, #cfe9ef); padding: 14px 14px 12px; box-shadow: inset 0 3px 8px rgba(30,80,100,.25); color: #1e293b; }
+  .start-shelf h2 { margin: 0 0 8px; font-size: 15px; font-weight: 900; color: #0f172a; }
+  .start-shelf h2:not(:first-child) { margin-top: 16px; }
+  .rule-steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+  .rule-steps li { position: relative; padding: 0 0 8px 34px; font-size: 13px; font-weight: 700; line-height: 1.55; color: #334155; }
+  .rule-steps li:last-child { padding-bottom: 0; }
+  .rule-steps li::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 999px;
+    background: var(--red); color: #fff; font-size: 13px; font-weight: 900; line-height: 24px; text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,.25);
+  }
+  .rule-steps b { color: #0f172a; }
+  .rule-steps .yen { color: var(--red); font-weight: 900; }
+  .start-roles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .start-roles li { border-radius: 10px; background: rgba(255,255,255,.9); padding: 6px 8px; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .start-roles .nm { display: block; font-size: 12px; font-weight: 900; color: #0f172a; line-height: 1.3; }
+  .start-roles .pts { display: block; font-size: 11px; font-weight: 900; color: var(--red); }
+  .start-note { margin: 8px 0 0; font-size: 11px; font-weight: 700; line-height: 1.55; color: #64748b; }
+  .rare-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rare-chip { flex: 1 1 30%; display: flex; align-items: center; gap: 6px; border-radius: 10px; background: rgba(255,255,255,.9); padding: 6px 8px; box-shadow: 0 1px 2px rgba(0,0,0,.08); font-size: 11px; font-weight: 900; line-height: 1.35; color: #1e293b; }
+  .rare-chip .special-can { width: 16px; height: 26px; flex-shrink: 0; }
+  .start-btn {
+    position: sticky; bottom: calc(var(--safe-bottom) + 12px); z-index: 5;
+    margin-top: 12px; width: 100%; min-height: 62px; border: none; border-radius: 18px;
+    background: linear-gradient(180deg, #fde047, #f59e0b);
+    color: #451a03; font-size: 21px; font-weight: 900; letter-spacing: .04em;
+    box-shadow: 0 6px 0 #92400e, 0 14px 28px rgba(0,0,0,.4);
+  }
+  .start-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #92400e, 0 8px 18px rgba(0,0,0,.4); }
+  .start-sub { margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .start-best { font-size: 12px; font-weight: 900; color: #fde68a; }
+  .start-sound {
+    min-height: 36px; border: none; border-radius: 999px; padding: 4px 14px;
+    background: rgba(255,255,255,.16); outline: 1px solid rgba(255,255,255,.35);
+    color: #fff; font-size: 12px; font-weight: 900;
+  }
+  .start-sound:active { background: rgba(255,255,255,.3); }
+
   /* ---- fixed header ---- */
   header.top { position: sticky; top: 0; z-index: 40; margin: 0 -8px; padding: max(env(safe-area-inset-top, 0px), 0px) 8px 6px; }
   @media (min-width: 640px) { header.top { margin: 0 -12px; padding-left: 12px; padding-right: 12px; } }
@@ -312,7 +364,52 @@
 </style>
 </head>
 <body>
-<main class="wrap" id="app">
+<section class="start-wrap" id="start-screen" aria-label="スタートページ">
+  <div class="start-machine pop-in">
+    <div class="start-sign">
+      <h1>自販機パニック！</h1>
+      <p class="catch">ボタンと中身がめちゃくちゃ！<b>金額だけ正しい</b>自販機</p>
+    </div>
+    <div class="start-shelf">
+      <h2>遊び方・ルール</h2>
+      <ol class="rule-steps">
+        <li>所持金は<span class="yen">1,000円</span>。自販機のボタンを押して飲み物を集めよう。</li>
+        <li>ボタンの表示と出てくる飲み物はバラバラ。でも<b>金額だけは正しい</b>（150円のボタンからは必ず150円の飲み物が出る）。</li>
+        <li>1ゲーム中、<b>同じボタンからは必ず同じ飲み物</b>が出る。押したボタンの正体は棚にメモされるよ。</li>
+        <li>ポイントは<b>種類ボーナス（1種類50pt）＋役＋レア缶</b>。種類と役を揃えて高得点を狙おう。</li>
+        <li>ボタンを押すたびスロットが回って、<b>1/100で当たり＝どれでも1本無料</b>。</li>
+        <li>残金が130円未満になって、無料当たりもフィーバーもなければ終了。実績（称号）とベストスコアはこのブラウザに保存されるよ。</li>
+      </ol>
+
+      <h2>役一覧</h2>
+      <ul class="start-roles">
+        <li><span class="nm">幻のスープ</span><span class="pts">500pt</span></li>
+        <li><span class="nm">徹夜の友</span><span class="pts">450pt</span></li>
+        <li><span class="nm">違いのわかる人</span><span class="pts">500pt</span></li>
+        <li><span class="nm">スープ好き</span><span class="pts">800pt</span></li>
+        <li><span class="nm">意識高め？</span><span class="pts">450〜1,000pt</span></li>
+        <li><span class="nm">甘いのが好き</span><span class="pts">300〜800pt</span></li>
+        <li><span class="nm">熱中症対策</span><span class="pts">100〜500pt</span></li>
+        <li><span class="nm">冬の帰り道</span><span class="pts">100〜500pt</span></li>
+      </ul>
+      <p class="start-note">役の条件はゲーム画面の「役一覧」で確認できるよ。1本買うと、狙えそうな役も教えてくれる。</p>
+
+      <h2>レア缶</h2>
+      <div class="rare-row">
+        <div class="rare-chip"><span class="special-can" aria-hidden="true"></span><span>銀の缶 1/100<br />+100pt</span></div>
+        <div class="rare-chip"><span class="special-can special-can-gold" aria-hidden="true"></span><span>金の缶 1/200<br />+200pt</span></div>
+        <div class="rare-chip"><span class="special-can special-can-rainbow" aria-hidden="true"></span><span>虹の缶 1/500<br />5秒ぜんぶ無料！</span></div>
+      </div>
+    </div>
+    <button type="button" class="start-btn" id="btn-start">ゲームをはじめる</button>
+    <div class="start-sub">
+      <span class="start-best hidden" id="start-best"></span>
+      <button type="button" class="start-sound" id="btn-start-sound" aria-label="音を消す">音 ON</button>
+    </div>
+  </div>
+</section>
+
+<main class="wrap hidden" id="app">
   <header class="top">
     <div class="header-card">
       <div class="hrow">
@@ -795,6 +892,7 @@ var slotInterval = null;
 var feverInterval = null;
 var pressSeq = 0;
 var soundOn = true;
+var gameStarted = false; /* スタートページで「ゲームをはじめる」を押すまではゲーム画面を出さない */
 var closeRevealFn = null;
 
 function newGame() {
@@ -1456,6 +1554,11 @@ function showAchievements(fromResult) {
 /* ---- このHTMLファイル自体をダウンロード（GitHub公開用） ---- */
 function downloadSelf() {
   var clone = document.documentElement.cloneNode(true);
+  /* ダウンロードしたファイルも、開いたらまずスタートページが出るようにする */
+  var startClone = clone.querySelector("#start-screen");
+  if (startClone) startClone.classList.remove("hidden");
+  var appClone = clone.querySelector("#app");
+  if (appClone) appClone.classList.add("hidden");
   var overlay = clone.querySelector("#overlay-root");
   if (overlay) overlay.innerHTML = "";
   var popup = clone.querySelector("#popup");
@@ -1477,22 +1580,40 @@ function downloadSelf() {
 }
 
 /* ---- イベント・初期化 ---- */
-$("btn-roles").addEventListener("click", showRoles);
-$("btn-ach").addEventListener("click", function () { showAchievements(false); });
-$("btn-sound").addEventListener("click", function () {
+function syncSoundButtons() {
+  [$("btn-sound"), $("btn-start-sound")].forEach(function (btn) {
+    if (!btn) return;
+    btn.textContent = soundOn ? "音 ON" : "音 OFF";
+    btn.setAttribute("aria-label", soundOn ? "音を消す" : "音を出す");
+  });
+}
+function toggleSound() {
   soundOn = !soundOn;
-  this.textContent = soundOn ? "音 ON" : "音 OFF";
-  this.setAttribute("aria-label", soundOn ? "音を消す" : "音を出す");
+  syncSoundButtons();
   sound.ensure();
   sound.setMuted(!soundOn);
-  if (soundOn) sound.startBgm();
-});
+  if (soundOn && gameStarted) sound.startBgm();
+}
+function startGame() {
+  if (gameStarted) return;
+  gameStarted = true;
+  $("start-screen").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  window.scrollTo(0, 0);
+  if (soundOn) { sound.ensure(); sound.click(); sound.startBgm(); }
+}
+$("btn-start").addEventListener("click", startGame);
+$("btn-start-sound").addEventListener("click", toggleSound);
+$("btn-roles").addEventListener("click", showRoles);
+$("btn-ach").addEventListener("click", function () { showAchievements(false); });
+$("btn-sound").addEventListener("click", toggleSound);
 $("btn-finish").addEventListener("click", function () { finishGame(); });
 $("btn-restart").addEventListener("click", function () { hideOverlay(); currentPanel = null; newGame(); });
 $("btn-reopen").addEventListener("click", function () { S.popupClosed = false; renderPopup(); });
 $("btn-download").addEventListener("click", downloadSelf);
 document.addEventListener("pointerdown", function () {
-  if (soundOn) { sound.ensure(); sound.startBgm(); }
+  /* BGMは「ゲームをはじめる」を押してから。スタートページでは鳴らさない */
+  if (gameStarted && soundOn) { sound.ensure(); sound.startBgm(); }
 });
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape" && currentPanel) closePanel();
@@ -1501,6 +1622,15 @@ document.addEventListener("keydown", function (e) {
 loadProgress();
 hideOverlay();
 newGame();
+(function () {
+  var stats = progressStats();
+  if (stats.gamesPlayed > 0) {
+    var el = $("start-best");
+    el.textContent = "ベスト " + fmt(stats.bestPoints) + "pt／通算" + stats.gamesPlayed + "ゲーム";
+    el.classList.remove("hidden");
+  }
+  syncSoundButtons();
+})();
 </script>
 </body>
 </html>
